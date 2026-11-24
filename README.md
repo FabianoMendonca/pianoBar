@@ -13,7 +13,9 @@ npm.cmd run web
 
 Abra o endereço mostrado pelo Expo. Para iniciar o servidor de desenvolvimento para celular, use `npm.cmd start` e abra o projeto em um cliente compatível com o Expo SDK 57.
 
-O protótipo em React Native e TypeScript traz os 24 passos dos três primeiros compassos de *My Immortal*, transcritos e conferidos. Use **Próximo** para praticar, **Anterior** para rever um passo e **Reiniciar** para voltar ao começo. A importação de PDF e o reconhecimento automático são etapas futuras.
+O protótipo em React Native e TypeScript traz os três primeiros compassos de *My Immortal*, transcritos e conferidos. Em **Notas descendo**, escolha o andamento entre 30 e 160 BPM e pressione **Começar**. Toque quando a barra chegar à linha acima do teclado. Mantenha a tecla pressionada até a barra passar pela linha. Em **Passo a passo**, percorra os 24 passos no seu ritmo. A importação de PDF e o reconhecimento automático são etapas futuras.
+
+Toque nas teclas brancas ou pretas para ouvir as notas. Em **Notas descendo**, o app também toca o trecho no BPM selecionado. Use **Som ligado** para desligar o acompanhamento e praticar só com o guia visual. As amostras de piano são sintetizadas e estão incluídas no app.
 
 ## Primeira versão
 

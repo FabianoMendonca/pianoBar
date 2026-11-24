@@ -2,6 +2,13 @@
   "expo": {
     "name": "PianoBar",
     "slug": "pianobar",
-    "userInterfaceStyle": "light"
+    "userInterfaceStyle": "light",
+    "plugins": [
+      ["expo-audio", {
+        "microphonePermission": false,
+        "recordAudioAndroid": false,
+        "enableBackgroundPlayback": false
+      }]
+    ]
   }
 }

@@ -22,7 +22,7 @@ const bass = [
 export const measureCount = treble.length;
 export const totalUnits = measureCount * unitsPerMeasure;
 
-const notes: Note[] = treble.flatMap((measure, index) => {
+export const notes: Note[] = treble.flatMap((measure, index) => {
   const offset = index * unitsPerMeasure;
   return [
     ...measure.map((midi, pulse) => ({ midi, start: offset + pulse, duration: 1 })),

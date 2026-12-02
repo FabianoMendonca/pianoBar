@@ -1,5 +1,5 @@
 import { Asset } from 'expo-asset';
-import { firstPianoKey, pianoSamples, type PianoAudio, type VoiceChannel } from './pianoSamples';
+import { pianoSample, type PianoAudio, type VoiceChannel } from './pianoSamples';
 
 type Voice = { node: AudioBufferSourceNode; gain: GainNode };
 
@@ -12,17 +12,18 @@ export function createPianoAudio(): PianoAudio {
   let context: AudioContext | undefined;
 
   function load(midi: number, audio: AudioContext) {
-    const cached = buffers.get(midi);
+    const { asset } = pianoSample(midi);
+    const cached = buffers.get(asset);
     if (cached) return cached;
-    const uri = Asset.fromModule(pianoSamples[midi - firstPianoKey]).uri;
+    const uri = Asset.fromModule(asset).uri;
     const pending = fetch(uri).then((response) => {
       if (!response.ok) throw new Error(`Could not load piano key ${midi}`);
       return response.arrayBuffer();
     }).then((bytes) => audio.decodeAudioData(bytes)).catch((error: unknown) => {
-      if (buffers.get(midi) === pending) buffers.delete(midi);
+      if (buffers.get(asset) === pending) buffers.delete(asset);
       throw error;
     });
-    buffers.set(midi, pending);
+    buffers.set(asset, pending);
     return pending;
   }
 
@@ -63,6 +64,7 @@ export function createPianoAudio(): PianoAudio {
         const gain = audio.createGain();
         gain.gain.value = channel === 'score' ? 0.65 : 0.85;
         node.buffer = buffer;
+        node.playbackRate.value = pianoSample(midi).rate;
         node.connect(gain).connect(audio.destination);
         node.onended = () => {
           if (channels[channel].get(midi) === entry) channels[channel].delete(midi);

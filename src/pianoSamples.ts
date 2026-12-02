@@ -34,6 +34,24 @@ export const pianoSamples: readonly number[] = [
   require('../assets/piano/74.wav'),
 ];
 
+const extendedSamples = [
+  { midi: 24, asset: require('../assets/piano/24.wav') as number },
+  { midi: 36, asset: require('../assets/piano/36.wav') as number },
+  { midi: 84, asset: require('../assets/piano/84.wav') as number },
+  { midi: 96, asset: require('../assets/piano/96.wav') as number },
+  { midi: 108, asset: require('../assets/piano/108.wav') as number },
+];
+
+export function pianoSample(midi: number) {
+  const direct = pianoSamples[midi - firstPianoKey];
+  if (direct !== undefined) return { asset: direct, rate: 1 };
+  const nearest = extendedSamples.reduce((best, sample) =>
+    Math.abs(sample.midi - midi) < Math.abs(best.midi - midi) ? sample : best,
+  { midi: midi < firstPianoKey ? firstPianoKey : firstPianoKey + pianoSamples.length - 1,
+    asset: midi < firstPianoKey ? pianoSamples[0] : pianoSamples[pianoSamples.length - 1] });
+  return { asset: nearest.asset, rate: 2 ** ((midi - nearest.midi) / 12) };
+}
+
 export type VoiceChannel = 'score' | 'tap';
 export type PianoAudio = {
   unlock(): void;
